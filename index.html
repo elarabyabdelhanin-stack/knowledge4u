@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KnowledgePulse — Tips & Insights</title>
+  <meta name="description" content="Short, reliable insights on study, economics, society and health."/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0d2137;
+      --teal:   #0e8c72;
+      --amber:  #e8960a;
+      --rose:   #d94f4f;
+      --indigo: #4f56d9;
+      --bg:     #f4f6f9;
+      --card:   #ffffff;
+      --text:   #1a2733;
+      --muted:  #6b7b8d;
+      --border: #e0e7ef;
+      --r: 13px;
+      --shadow: 0 4px 28px rgba(13,33,55,.09);
+      --head: 'Playfair Display', Georgia, serif;
+      --body: 'DM Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    /* ── TOPBAR ── */
+    .topbar { background: var(--navy); color: #7a9cb8; font-size: .75rem; padding: 5px 0; border-bottom: 2px solid var(--amber); }
+    .wrap { max-width: 1220px; margin: auto; padding: 0 22px; }
+    .topbar .wrap { display: flex; justify-content: space-between; align-items: center; }
+    .topbar span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── HEADER ── */
+    #site-header { background: var(--navy); position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 20px rgba(13,33,55,.25); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .logo { font-family: var(--head); font-size: 1.5rem; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-mark { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--teal), var(--amber)); display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; }
+    .logo em { color: var(--amber); font-style: normal; }
+    nav { display: flex; gap: 2px; }
+    nav button { background: none; border: none; color: #9dbad0; padding: 7px 14px; border-radius: 8px; font-size: .88rem; font-weight: 500; cursor: pointer; transition: all .2s; font-family: var(--body); }
+    nav button:hover, nav button.active { background: rgba(14,140,114,.18); color: #fff; }
+    .search-box { display: flex; align-items: center; background: rgba(255,255,255,.1); border-radius: 9px; overflow: hidden; }
+    .search-box input { background: transparent; border: none; color: #fff; padding: 7px 12px; font-family: var(--body); font-size: .85rem; outline: none; width: 150px; }
+    .search-box input::placeholder { color: #7a9ab8; }
+    .search-box button { background: var(--teal); border: none; color: #fff; padding: 7px 12px; cursor: pointer; font-size: .85rem; }
+
+    /* ── HERO ── */
+    #hero { background: linear-gradient(150deg, var(--navy) 0%, #0b3050 55%, #0d2137 100%); padding: 70px 22px 80px; position: relative; overflow: hidden; }
+    #hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 50%, rgba(14,140,114,.15), transparent 50%), radial-gradient(circle at 10% 80%, rgba(232,150,10,.08), transparent 40%); pointer-events: none; }
+    .hero-content { max-width: 760px; margin: auto; text-align: center; position: relative; z-index: 1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(14,140,114,.2); color: #5de0c0; border: 1px solid rgba(14,140,114,.35); padding: 5px 16px; border-radius: 50px; font-size: .78rem; font-weight: 600; letter-spacing: .04em; margin-bottom: 22px; }
+    .hero-title { font-family: var(--head); font-size: clamp(2rem,5vw,3.2rem); font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 16px; }
+    .hero-title span { color: var(--amber); }
+    .hero-desc { color: #88b4cc; font-size: 1.02rem; max-width: 520px; margin: 0 auto 30px; }
+    .hero-cats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .hero-cats button { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #c0d8e8; padding: 8px 18px; border-radius: 50px; font-size: .84rem; cursor: pointer; transition: all .2s; font-family: var(--body); }
+    .hero-cats button:hover { background: var(--teal); color: #fff; border-color: var(--teal); transform: translateY(-2px); }
+
+    /* ── AD ZONE ── */
+    .ad-zone { background: #eef2f7; border: 1px dashed #b0c4d8; border-radius: var(--r); padding: 16px; text-align: center; position: relative; font-size: .78rem; color: #8a9eb4; margin: 22px auto; }
+    .ad-zone::before { content: 'AD'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #7a95aa; color: #fff; font-size: .63rem; padding: 2px 10px; border-radius: 20px; font-weight: 700; letter-spacing: .06em; }
+    .ad-ph { min-height: 80px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; }
+    .ad-ph b { color: #4a6a80; }
+
+    /* ── MAIN LAYOUT ── */
+    .main-layout { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1fr 310px; gap: 32px; padding: 36px 22px 72px; }
+
+    /* ── SECTION HEAD ── */
+    .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+    .sec-head h2 { font-family: var(--head); font-size: 1.25rem; font-weight: 700; }
+    .sec-head::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .pill { background: var(--navy); color: var(--amber); font-size: .7rem; font-weight: 700; padding: 3px 11px; border-radius: 20px; }
+
+    /* ── GRID ── */
+    .post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+    /* ── CARDS ── */
+    .post-card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform .3s, box-shadow .3s; animation: riseUp .4s ease both; }
+    .post-card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(13,33,55,.14); }
+    .post-thumb { height: 175px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; position: relative; }
+    .thumb-study   { background: linear-gradient(135deg,#eceffe,#d8dcfc); }
+    .thumb-economics { background: linear-gradient(135deg,#e6f7f3,#c8eee6); }
+    .thumb-society { background: linear-gradient(135deg,#fff5e6,#fde8c0); }
+    .thumb-health  { background: linear-gradient(135deg,#fef0f0,#fddada); }
+    .thumb-default { background: linear-gradient(135deg,#e8f0f8,#d0e4f4); }
+    .cat-tag { position: absolute; top: 12px; right: 12px; padding: 3px 11px; border-radius: 20px; font-size: .7rem; font-weight: 700; color: #fff; }
+    .cat-study    { background: var(--indigo); }
+    .cat-economics { background: var(--teal); }
+    .cat-society  { background: var(--amber); }
+    .cat-health   { background: var(--rose); }
+    .cat-default  { background: var(--navy); }
+    .post-body { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; }
+    .post-body h3 { font-family: var(--head); font-size: 1rem; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 9px; }
+    .post-snippet { color: var(--muted); font-size: .86rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .post-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .75rem; color: var(--muted); }
+    .read-link { color: var(--navy); font-weight: 600; font-size: .82rem; }
+
+    .post-featured { grid-column: 1/-1; flex-direction: row; }
+    .post-featured .post-thumb { width: 300px; min-width: 300px; height: auto; font-size: 5rem; }
+    .post-featured .post-body h3 { font-size: 1.25rem; }
+
+    /* ── SINGLE POST ── */
+    #single-view { display: none; }
+    .back-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--navy); color: #fff; border: none; padding: 10px 20px; border-radius: 9px; font-family: var(--body); font-size: .88rem; font-weight: 600; cursor: pointer; margin-bottom: 24px; transition: background .2s; }
+    .back-btn:hover { background: var(--teal); }
+    .single-card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 40px; }
+    .single-cat { display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: .78rem; font-weight: 700; color: #fff; margin-bottom: 16px; }
+    .single-title { font-family: var(--head); font-size: clamp(1.5rem,3vw,2.2rem); font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 16px; }
+    .single-meta { display: flex; gap: 18px; font-size: .8rem; color: var(--muted); margin-bottom: 30px; padding-bottom: 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .single-content { font-size: .97rem; line-height: 1.88; }
+    .single-content p { margin-bottom: 16px; }
+    .single-content h3 { font-family: var(--head); font-size: 1.15rem; color: var(--navy); margin: 28px 0 10px; }
+    .single-content ul, .single-content ol { margin: 0 0 16px 24px; }
+    .single-content li { margin-bottom: 6px; }
+    .single-content strong { color: var(--navy); }
+    .share-row { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .share-row h4 { font-family: var(--head); font-size: .95rem; color: var(--navy); margin-bottom: 14px; }
+    .share-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .share-btn { padding: 9px 18px; border-radius: 9px; color: #fff; font-size: .83rem; font-weight: 600; text-decoration: none; transition: opacity .2s, transform .2s; cursor: pointer; border: none; font-family: var(--body); }
+    .share-btn:hover { opacity: .85; transform: translateY(-2px); }
+    .sb-tw { background: #000; }
+    .sb-fb { background: #1877f2; }
+    .sb-wa { background: #25d366; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 24px; }
+    .widget { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 22px; }
+    .widget-title { font-family: var(--head); font-size: .98rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--teal); }
+    .cat-btn-list { display: flex; flex-direction: column; gap: 8px; }
+    .cat-btn { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-family: var(--body); font-size: .88rem; color: var(--text); transition: all .2s; }
+    .cat-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .cat-count { background: var(--card); color: var(--muted); padding: 2px 9px; border-radius: 20px; font-size: .72rem; font-weight: 600; }
+    .cat-btn:hover .cat-count { background: rgba(255,255,255,.15); color: #fff; }
+    .recent-list { display: flex; flex-direction: column; gap: 14px; }
+    .recent-item { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+    .recent-num { width: 28px; height: 28px; border-radius: 7px; background: var(--navy); color: var(--amber); display: grid; place-items: center; font-size: .8rem; font-weight: 800; flex-shrink: 0; }
+    .recent-info h4 { font-size: .85rem; font-weight: 600; line-height: 1.35; color: var(--text); transition: color .2s; }
+    .recent-item:hover .recent-info h4 { color: var(--teal); }
+    .recent-info span { font-size: .73rem; color: var(--muted); }
+    .ad-sidebar-ph { min-height: 240px; }
+
+    /* ── NEWSLETTER ── */
+    .nl-section { background: linear-gradient(135deg, var(--navy), #06283d); padding: 64px 22px; text-align: center; position: relative; overflow: hidden; }
+    .nl-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 100%, rgba(14,140,114,.2), transparent 60%); }
+    .nl-inner { max-width: 520px; margin: auto; position: relative; }
+    .nl-section h2 { font-family: var(--head); font-size: 1.9rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .nl-section p { color: #88b4cc; margin-bottom: 28px; }
+    .nl-form { display: flex; gap: 10px; }
+    .nl-form input { flex: 1; padding: 13px 18px; border-radius: 10px; border: none; font-family: var(--body); font-size: .9rem; outline: none; }
+    .nl-form button { background: var(--teal); color: #fff; border: none; padding: 13px 24px; border-radius: 10px; font-family: var(--head); font-weight: 700; font-size: .9rem; cursor: pointer; white-space: nowrap; transition: background .2s; }
+    .nl-form button:hover { background: #0b7560; }
+
+    /* ── FOOTER ── */
+    footer { background: #091626; color: #6a8aa0; padding: 56px 22px 22px; }
+    .footer-grid { max-width: 1220px; margin: 0 auto 44px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+    .footer-logo { font-family: var(--head); font-size: 1.4rem; color: #fff; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .footer-logo em { color: var(--amber); font-style: normal; }
+    .footer-about { font-size: .87rem; line-height: 1.7; margin-bottom: 18px; }
+    .socials { display: flex; gap: 8px; }
+    .socials a { width: 35px; height: 35px; border-radius: 8px; background: rgba(255,255,255,.06); color: #6a8aa0; display: grid; place-items: center; text-decoration: none; font-size: .85rem; transition: all .2s; }
+    .socials a:hover { background: var(--teal); color: #fff; }
+    footer h4 { color: #c8d8e4; font-weight: 700; font-size: .9rem; margin-bottom: 16px; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    footer ul li a { color: #6a8aa0; text-decoration: none; font-size: .86rem; cursor: pointer; transition: color .2s; }
+    footer ul li a:hover { color: var(--amber); }
+    .footer-bottom { max-width: 1220px; margin: auto; border-top: 1px solid rgba(255,255,255,.07); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .78rem; }
+
+    /* ── SCROLL TOP ── */
+    #to-top { position: fixed; bottom: 28px; right: 24px; width: 42px; height: 42px; border-radius: 11px; background: var(--navy); color: var(--amber); border: none; display: grid; place-items: center; cursor: pointer; font-size: 1rem; box-shadow: 0 4px 18px rgba(13,33,55,.3); transition: all .2s; z-index: 99; }
+    #to-top:hover { background: var(--teal); color: #fff; transform: translateY(-3px); }
+
+    /* ── NO RESULTS ── */
+    .no-results { grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--muted); }
+    .no-results h3 { font-family: var(--head); font-size: 1.3rem; color: var(--navy); margin-bottom: 10px; }
+
+    /* Animations */
+    @keyframes riseUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    .post-card:nth-child(1){ animation-delay:.04s }
+    .post-card:nth-child(2){ animation-delay:.09s }
+    .post-card:nth-child(3){ animation-delay:.14s }
+    .post-card:nth-child(4){ animation-delay:.19s }
+    .post-card:nth-child(5){ animation-delay:.24s }
+
+    /* Responsive */
+    @media(max-width:900px){ .main-layout { grid-template-columns: 1fr; } nav { display: none; } }
+    @media(max-width:600px){ .post-grid { grid-template-columns: 1fr; } .post-featured { flex-direction: column; } .post-featured .post-thumb { width:100%;min-width:0;height:200px; } .single-card { padding: 22px 18px; } .nl-form { flex-direction: column; } .footer-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="wrap">
+    <span>📅 <span id="today-date"></span></span>
+    <span>Tips on Study · Economics · Society · Health</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div id="site-header">
+  <div class="wrap header-inner">
+    <div class="logo" onclick="showHome()">
+      <div class="logo-mark">💡</div>
+      Knowledge<em>Pulse</em>
+    </div>
+    <nav>
+      <button onclick="filterCat('all')" class="active" id="nav-all">All</button>
+      <button onclick="filterCat('Study')" id="nav-Study">📚 Study</button>
+      <button onclick="filterCat('Economics')" id="nav-Economics">💰 Economics</button>
+      <button onclick="filterCat('Society')" id="nav-Society">🤝 Society</button>
+      <button onclick="filterCat('Health')" id="nav-Health">🏥 Health</button>
+    </nav>
+    <div class="search-box">
+      <input id="search-input" placeholder="Search…" oninput="doSearch(this.value)" type="text"/>
+      <button>🔍</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOME VIEW -->
+<div id="home-view">
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">✨ Short, Trusted Insights — Daily</div>
+      <h1 class="hero-title">Knowledge That <span>Shapes</span> Your Everyday Life</h1>
+      <p class="hero-desc">Bite-sized tips on education, economics, society & health — concise, reliable, actionable.</p>
+      <div class="hero-cats">
+        <button onclick="filterCat('Study')">📚 Study Tips</button>
+        <button onclick="filterCat('Economics')">💰 Economic Literacy</button>
+        <button onclick="filterCat('Society')">🤝 Social Growth</button>
+        <button onclick="filterCat('Health')">🏥 Health & Wellness</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD TOP -->
+  <div class="wrap">
+    <div class="ad-zone">
+      <div class="ad-ph">
+        <!-- ✏️ REPLACE WITH YOUR ADSENSE CODE -->
+        <b>728 × 90 — Leaderboard Ad</b>
+        <span>Paste your Google AdSense code here</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-layout">
+    <main>
+      <div class="sec-head">
+        <h2 id="section-title">Latest Articles</h2>
+        <span class="pill" id="post-count-badge"></span>
+      </div>
+      <div class="post-grid" id="post-grid"></div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Sidebar Ad -->
+      <div class="ad-zone" style="padding:22px;">
+        <div class="ad-ph ad-sidebar-ph">
+          <!-- ✏️ REPLACE WITH YOUR ADSENSE CODE -->
+          <b>300 × 250 Sidebar Ad</b>
+          <span>Paste AdSense code here</span>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="widget">
+        <div class="widget-title">🗂 Categories</div>
+        <div class="cat-btn-list" id="cat-list"></div>
+      </div>
+
+      <!-- Recent Posts -->
+      <div class="widget">
+        <div class="widget-title">🔥 Most Recent</div>
+        <div class="recent-list" id="recent-list"></div>
+      </div>
+
+      <!-- Ad 300x600 -->
+      <div class="ad-zone" style="padding:22px;">
+        <div class="ad-ph" style="min-height:280px;">
+          <!-- ✏️ REPLACE WITH YOUR ADSENSE CODE -->
+          <b>300 × 600 Half-Page Ad</b>
+          <span>Paste AdSense code here</span>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="widget">
+        <div class="widget-title">ℹ️ About</div>
+        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">Short, reliable insights on study, economics, society and health — designed to help you grow smarter every day.</p>
+      </div>
+
+    </aside>
+  </div>
+</div><!-- /#home-view -->
+
+<!-- SINGLE POST VIEW -->
+<div id="single-view">
+  <div class="main-layout">
+    <main>
+      <button class="back-btn" onclick="showHome()">← Back to Articles</button>
+      <div class="single-card" id="single-content"></div>
+    </main>
+    <aside class="sidebar">
+      <div class="ad-zone" style="padding:22px;">
+        <div class="ad-ph ad-sidebar-ph">
+          <!-- ✏️ REPLACE WITH YOUR ADSENSE CODE -->
+          <b>300 × 250 Sidebar Ad</b>
+        </div>
+      </div>
+      <div class="widget">
+        <div class="widget-title">📖 More Articles</div>
+        <div class="recent-list" id="related-list"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="nl-section">
+  <div class="nl-inner">
+    <h2>Stay in the Know</h2>
+    <p>One useful insight delivered to your inbox every week — no spam, ever.</p>
+    <div class="nl-form">
+      <input placeholder="Your email address…" type="email" id="nl-email"/>
+      <button onclick="subscribe()">Subscribe →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid wrap">
+    <div>
+      <div class="footer-logo"><span style="font-size:1.2rem;">💡</span> Knowledge<em>Pulse</em></div>
+      <p class="footer-about">Short, reliable insights on study, economics, society and health — helping you grow a little smarter every day.</p>
+      <div class="socials">
+        <a href="#">𝕏</a><a href="#">in</a><a href="#">▶</a><a href="#">📘</a>
+      </div>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <ul>
+        <li><a onclick="filterCat('Study')">📚 Study Tips</a></li>
+        <li><a onclick="filterCat('Economics')">💰 Economics</a></li>
+        <li><a onclick="filterCat('Society')">🤝 Society</a></li>
+        <li><a onclick="filterCat('Health')">🏥 Health</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="showHome()">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year"></span> KnowledgePulse. All rights reserved.</span>
+    <span>Built with ❤️ — Hosted on Netlify</span>
+  </div>
+</footer>
+
+<button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Load posts data -->
+<script src="posts.js"></script>
+
+<script>
+  // ── HELPERS ──────────────────────────────────────────────
+  const $ = id => document.getElementById(id);
+
+  const CAT_COLORS = {
+    Study:     { tag: 'cat-study',     thumb: 'thumb-study',     emoji: '🎓' },
+    Economics: { tag: 'cat-economics', thumb: 'thumb-economics', emoji: '💰' },
+    Society:   { tag: 'cat-society',   thumb: 'thumb-society',   emoji: '🤝' },
+    Health:    { tag: 'cat-health',    thumb: 'thumb-health',    emoji: '🏥' },
+  };
+
+  function getCat(cat) {
+    return CAT_COLORS[cat] || { tag:'cat-default', thumb:'thumb-default', emoji:'📄' };
+  }
+
+  // ── DATE ─────────────────────────────────────────────────
+  $('today-date').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  $('year').textContent = new Date().getFullYear();
+
+  // ── RENDER CARD ──────────────────────────────────────────
+  function cardHTML(post, featured = false) {
+    const c = getCat(post.category);
+    return `
+      <article class="post-card ${featured ? 'post-featured' : ''}" onclick="openPost(${post.id})">
+        <div class="post-thumb ${c.thumb}">
+          ${post.emoji || c.emoji}
+          <span class="cat-tag ${c.tag}">${post.category}</span>
+        </div>
+        <div class="post-body">
+          <h3>${post.title}</h3>
+          <p class="post-snippet">${post.summary}</p>
+          <div class="post-meta">
+            <span>📅 ${post.date} &nbsp;·&nbsp; ⏱ ${post.readTime}</span>
+            <span class="read-link">Read →</span>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  // ── RENDER GRID ──────────────────────────────────────────
+  let currentFilter = 'all';
+
+  function renderGrid(posts) {
+    const grid = $('post-grid');
+    if (!posts.length) {
+      grid.innerHTML = `<div class="no-results"><h3>No articles found</h3><p>Try a different search or category.</p></div>`;
+      return;
+    }
+    grid.innerHTML = posts.map((p, i) => cardHTML(p, i === 0 && currentFilter === 'all')).join('');
+    $('post-count-badge').textContent = posts.length + ' articles';
+  }
+
+  // ── FILTER ───────────────────────────────────────────────
+  function filterCat(cat) {
+    currentFilter = cat;
+    $('search-input').value = '';
+    // nav highlight
+    ['all','Study','Economics','Society','Health'].forEach(c => {
+      const el = $('nav-' + c);
+      if (el) el.classList.toggle('active', c === cat);
+    });
+    const filtered = cat === 'all' ? POSTS : POSTS.filter(p => p.category === cat);
+    $('section-title').textContent = cat === 'all' ? 'Latest Articles' : cat + ' Articles';
+    renderGrid(filtered);
+    showHome();
+    window.scrollTo({top: 400, behavior:'smooth'});
+  }
+
+  // ── SEARCH ───────────────────────────────────────────────
+  function doSearch(q) {
+    currentFilter = 'all';
+    if (!q.trim()) { renderGrid(POSTS); return; }
+    const lq = q.toLowerCase();
+    const results = POSTS.filter(p =>
+      p.title.toLowerCase().includes(lq) ||
+      p.summary.toLowerCase().includes(lq) ||
+      p.category.toLowerCase().includes(lq)
+    );
+    $('section-title').textContent = `Results for "${q}"`;
+    renderGrid(results);
+  }
+
+  // ── OPEN POST ────────────────────────────────────────────
+  function openPost(id) {
+    const post = POSTS.find(p => p.id === id);
+    if (!post) return;
+    const c = getCat(post.category);
+
+    $('single-content').innerHTML = `
+      <span class="single-cat ${c.tag}">${post.category}</span>
+      <h1 class="single-title">${post.title}</h1>
+      <div class="single-meta">
+        <span>📅 ${post.date}</span>
+        <span>⏱ ${post.readTime}</span>
+      </div>
+      <div class="single-content">${post.content}</div>
+      <div class="share-row">
+        <h4>Share this article</h4>
+        <div class="share-btns">
+          <button class="share-btn sb-tw" onclick="window.open('https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url='+location.href)">𝕏 Twitter</button>
+          <button class="share-btn sb-fb" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u='+location.href)">Facebook</button>
+          <button class="share-btn sb-wa" onclick="window.open('https://wa.me/?text=${encodeURIComponent(post.title+' '+location.href)}')">WhatsApp</button>
+        </div>
+      </div>`;
+
+    // Related posts
+    const related = POSTS.filter(p => p.id !== id && p.category === post.category).slice(0,4);
+    $('related-list').innerHTML = related.map((p,i) => `
+      <div class="recent-item" onclick="openPost(${p.id})">
+        <div class="recent-num">${i+1}</div>
+        <div class="recent-info">
+          <h4>${p.title}</h4>
+          <span>${p.category} · ${p.readTime}</span>
+        </div>
+      </div>`).join('');
+
+    $('home-view').style.display = 'none';
+    $('single-view').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+    document.title = post.title + ' — KnowledgePulse';
+  }
+
+  // ── SHOW HOME ────────────────────────────────────────────
+  function showHome() {
+    $('home-view').style.display = 'block';
+    $('single-view').style.display = 'none';
+    document.title = 'KnowledgePulse — Tips & Insights';
+  }
+
+  // ── SIDEBAR ──────────────────────────────────────────────
+  function buildSidebar() {
+    // Categories with counts
+    const cats = {};
+    POSTS.forEach(p => cats[p.category] = (cats[p.category]||0)+1);
+    $('cat-list').innerHTML = Object.entries(cats).map(([cat, count]) => `
+      <button class="cat-btn" onclick="filterCat('${cat}')">
+        <span>${getCat(cat).emoji} ${cat}</span>
+        <span class="cat-count">${count}</span>
+      </button>`).join('');
+
+    // Recent posts (top 4)
+    $('recent-list').innerHTML = POSTS.slice(0,4).map((p,i) => `
+      <div class="recent-item" onclick="openPost(${p.id})">
+        <div class="recent-num">${i+1}</div>
+        <div class="recent-info">
+          <h4>${p.title}</h4>
+          <span>${p.category} · ${p.readTime}</span>
+        </div>
+      </div>`).join('');
+  }
+
+  // ── NEWSLETTER ───────────────────────────────────────────
+  function subscribe() {
+    const email = $('nl-email').value;
+    if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
+    alert('Thank you for subscribing! 🎉');
+    $('nl-email').value = '';
+  }
+
+  // ── INIT ─────────────────────────────────────────────────
+  renderGrid(POSTS);
+  buildSidebar();
+</script>
+
+</body>
+</html>
